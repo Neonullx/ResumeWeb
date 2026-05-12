@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  lang="zh-CN" 表示这个网页主要使用简体中文。
+  浏览器、搜索引擎、翻译工具会参考这个信息。
+-->
+<html lang="zh-CN">
+<head>
+  <!-- 设置字符编码为 UTF-8，保证中文不会乱码。 -->
+  <meta charset="UTF-8">
+
+  <!--
+    viewport 让网页在手机、平板、电脑上都能按设备宽度显示。
+    如果没有这一行，移动端可能会按桌面网页缩小显示。
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 浏览器标签页上显示的标题。 -->
+  <title>你好，我的第一个互动网页</title>
+
+  <!-- 引入外部 CSS 文件，让 HTML 专注写结构，CSS 专注写样式。 -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+    header 通常放网页顶部内容，比如导航栏、首屏介绍。
+    class="site-header" 用来让 CSS 找到这个区域并设置样式。
+  -->
+  <header class="site-header">
+    <!-- nav 表示导航区域，里面放网站名称和页面内跳转链接。 -->
+    <nav class="nav">
+      <!-- href="#" 表示点击后回到当前页面顶部。 -->
+      <a class="logo" href="#">Hello Web</a>
+
+      <!-- 这些链接会跳转到页面中对应 id 的 section。 -->
+      <div class="nav-links">
+        <a href="#learn">认识网页</a>
+        <a href="#demo">互动体验</a>
+        <a href="#steps">学习路线</a>
+      </div>
+    </nav>
+
+    <!--
+      hero 是网页首屏重点区域，一般用来介绍页面主题。
+      这里分成左侧文字和右侧三层结构示意。
+    -->
+    <section class="hero">
+      <div class="hero-copy">
+        <!-- eyebrow 是小标题样式，用来提示主题分类。 -->
+        <p class="eyebrow">HTML + CSS + JavaScript</p>
+
+        <!-- h1 是页面最重要的标题，一个页面通常只放一个核心 h1。 -->
+        <h1>从一个简单页面开始，体验网页是怎么搭起来的。</h1>
+
+        <!-- 段落文本用于补充说明。 -->
+        <p class="intro">
+          这个小项目把网页拆成三个文件：HTML 写内容结构，CSS 负责视觉样式，JavaScript 处理点击、输入和动态变化。
+        </p>
+
+        <!--
+          这是一个看起来像按钮的链接。
+          点击后会跳到 id="demo" 的互动体验区域。
+        -->
+        <a class="primary-button" href="#demo">开始体验</a>
+      </div>
+
+      <!--
+        右侧的三张“层级卡片”只是视觉展示，不是功能控件。
+        aria-label 用来告诉辅助阅读工具这块内容表达什么。
+      -->
+      <div class="hero-panel" aria-label="网页三层结构示意">
+        <div class="layer html-layer">
+          <span>HTML</span>
+          <strong>结构</strong>
+        </div>
+        <div class="layer css-layer">
+          <span>CSS</span>
+          <strong>样式</strong>
+        </div>
+        <div class="layer js-layer">
+          <span>JS</span>
+          <strong>交互</strong>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- main 放页面主体内容，一个页面通常只有一个 main。 -->
+  <main>
+    <!--
+      id="learn" 对应顶部导航里的 href="#learn"。
+      点击“认识网页”时，浏览器会滚动到这里。
+    -->
+    <section id="learn" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">基础概念</p>
+        <h2>网页通常由三部分组成</h2>
+      </div>
+
+      <!-- 三列卡片，用来讲 HTML、CSS、JavaScript 的分工。 -->
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>HTML</h3>
+          <p>像网页的骨架，用标签描述标题、段落、图片、按钮、输入框等内容。</p>
+        </article>
+        <article class="feature-card">
+          <h3>CSS</h3>
+          <p>像网页的衣服，控制颜色、字号、间距、布局、阴影和响应式效果。</p>
+        </article>
+        <article class="feature-card">
+          <h3>JavaScript</h3>
+          <p>像网页的动作系统，能响应用户操作，修改页面内容，并保存简单状态。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 互动演示区域：这里会和 script.js 产生联系。 -->
+    <section id="demo" class="section demo-section">
+      <div class="demo-copy">
+        <p class="eyebrow">互动体验</p>
+        <h2>试着操作这个小面板</h2>
+        <p>
+          输入一件你想学习的事，点击添加。下面的列表会立即变化，这就是 JavaScript 正在修改页面。
+        </p>
+      </div>
+
+      <!-- 表单和列表所在的面板。 -->
+      <div class="demo-card">
+        <div class="demo-toolbar">
+          <h3>学习清单</h3>
+
+          <!--
+            id="themeToggle" 会被 script.js 找到。
+            点击这个按钮时，JavaScript 会切换 body 上的 dark 类名。
+          -->
+          <button id="themeToggle" class="icon-button" type="button" aria-label="切换主题">◐</button>
+        </div>
+
+        <!--
+          表单区域。
+          id="todoForm" 会被 JavaScript 监听 submit 事件。
+        -->
+        <form id="todoForm" class="todo-form">
+          <!-- label 的 for="todoInput" 对应 input 的 id，点击文字也能聚焦输入框。 -->
+          <label for="todoInput">新目标</label>
+
+          <div class="input-row">
+            <!--
+              用户输入的新学习目标。
+              autocomplete="off" 表示不使用浏览器自动填充建议。
+            -->
+            <input id="todoInput" type="text" placeholder="例如：学会写一个导航栏" autocomplete="off">
+
+            <!-- type="submit" 表示点击后提交表单。 -->
+            <button type="submit">添加</button>
+          </div>
+        </form>
+
+        <!--
+          清单列表。
+          id="todoList" 会被 JavaScript 用来追加新的 li。
+        -->
+        <ul id="todoList" class="todo-list">
+          <li>
+            <span>打开 index.html 看页面结构</span>
+            <button type="button" aria-label="删除这一项">删除</button>
+          </li>
+          <li>
+            <span>修改 styles.css 试试颜色</span>
+            <button type="button" aria-label="删除这一项">删除</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 学习路线区域，给你几个可以动手修改的方向。 -->
+    <section id="steps" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">下一步</p>
+        <h2>你可以这样继续练习</h2>
+      </div>
+
+      <!-- 有顺序的内容用 ol，每一项用 li。 -->
+      <ol class="steps">
+        <li>先改 <code>index.html</code> 里的文字，观察页面内容如何变化。</li>
+        <li>再改 <code>styles.css</code> 里的颜色、圆角、间距，练习页面排版。</li>
+        <li>最后改 <code>script.js</code>，比如添加“清空列表”或“完成状态”。</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- footer 是网页底部区域。 -->
+  <footer class="footer">
+    <p>Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <!--
+    引入外部 JavaScript 文件。
+    放在 body 结束前，可以确保 HTML 元素先加载出来，再让 JS 去查找它们。
+  -->
+  <script src="script.js"></script>
+</body>
+</html>

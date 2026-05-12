@@ -1,0 +1,526 @@
+/*
+  :root 表示整个页面的根元素。
+  这里集中定义 CSS 变量，后面可以用 var(--变量名) 重复使用。
+  这样改主题色时，只需要改这里，不用到处找颜色值。
+*/
+:root {
+  color-scheme: light;
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #667085;
+  --line: #e4ded5;
+  --brand: #176b87;
+  --brand-strong: #0f4c5c;
+  --accent: #e09f3e;
+  --shadow: 0 18px 50px rgba(31, 41, 51, 0.12);
+}
+
+/*
+  box-sizing: border-box 会让元素的 width 包含 padding 和 border。
+  这能让布局计算更直观，是现代网页常用的基础设置。
+*/
+* {
+  box-sizing: border-box;
+}
+
+/* 开启平滑滚动，点击顶部锚点链接时不会生硬跳转。 */
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+  body 是页面可见内容的根容器。
+  margin: 0 用来清除浏览器默认外边距。
+*/
+body {
+  margin: 0;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/*
+  当 JavaScript 给 body 加上 dark 类名时，这些变量会覆盖 :root 中的浅色变量。
+  页面上所有使用 var(...) 的地方都会跟着换成深色主题。
+*/
+body.dark {
+  color-scheme: dark;
+  --bg: #101820;
+  --surface: #17212b;
+  --text: #f7fafc;
+  --muted: #b7c1cc;
+  --line: #2a3744;
+  --brand: #4db6c6;
+  --brand-strong: #87dce7;
+  --accent: #f2b84b;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+/* 清除链接默认下划线，并让链接继承当前文字颜色。 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* code 标签用于显示文件名或代码片段。 */
+code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--brand-strong);
+  background: rgba(23, 107, 135, 0.12);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/*
+  顶部首屏区域。
+  多个 linear-gradient 叠加，可以制造轻微的色彩层次。
+*/
+.site-header {
+  min-height: 90vh;
+  padding: 24px;
+  background:
+    linear-gradient(120deg, rgba(23, 107, 135, 0.16), transparent 42%),
+    linear-gradient(300deg, rgba(224, 159, 62, 0.18), transparent 38%),
+    var(--bg);
+}
+
+/* 导航栏使用 flex 布局，让 logo 和链接分布在左右两侧。 */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 0;
+}
+
+/* 网站名称。 */
+.logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--brand-strong);
+}
+
+/* 导航链接容器。gap 控制每个链接之间的距离。 */
+.nav-links {
+  display: flex;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* :hover 表示鼠标悬停时的样式。 */
+.nav-links a:hover {
+  color: var(--brand-strong);
+}
+
+/*
+  首屏主布局使用 grid。
+  左边是自适应文字区域，右边固定 420px 的示意图区域。
+*/
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  align-items: center;
+  gap: 54px;
+  max-width: 1120px;
+  min-height: calc(90vh - 80px);
+  margin: 0 auto;
+}
+
+/* 限制文字宽度，避免长行文字读起来费劲。 */
+.hero-copy {
+  max-width: 680px;
+}
+
+/* 小标题样式，常用于模块的分类提示。 */
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--brand-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* 清除标题和段落的顶部默认外边距，便于统一控制间距。 */
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+/*
+  clamp(最小值, 理想值, 最大值) 可以让标题在不同屏幕尺寸下自动缩放。
+  这里的字体不会无限变大或变小。
+*/
+h1 {
+  margin-bottom: 18px;
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+/* 二级标题。 */
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.12;
+}
+
+/* 三级标题。 */
+h3 {
+  margin-bottom: 10px;
+  font-size: 1.18rem;
+}
+
+/* 多个元素共享同一套正文说明样式。 */
+.intro,
+.demo-copy p,
+.feature-card p,
+.steps,
+.footer {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/*
+  把主要按钮、表单按钮、列表按钮的基础样式合并起来。
+  这样可以减少重复代码。
+*/
+.primary-button,
+.todo-form button,
+.todo-list button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 首屏里的主要行动按钮。 */
+.primary-button {
+  margin-top: 12px;
+  padding: 0 22px;
+  color: #ffffff;
+  background: var(--brand);
+}
+
+/*
+  右侧三层结构示意的容器。
+  position: relative 让内部绝对定位的 .layer 以它为参考。
+*/
+.hero-panel {
+  position: relative;
+  min-height: 430px;
+}
+
+/*
+  每一张层级卡片的基础样式。
+  position: absolute 让三张卡片可以错落摆放。
+*/
+.layer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 260px;
+  min-height: 155px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* 卡片里的英文标签。 */
+.layer span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* 卡片里的中文大字。 */
+.layer strong {
+  font-size: 2rem;
+}
+
+/* HTML 卡片的位置。 */
+.html-layer {
+  top: 28px;
+  left: 18px;
+}
+
+/* CSS 卡片的位置。 */
+.css-layer {
+  top: 135px;
+  right: 16px;
+}
+
+/* JS 卡片的位置。 */
+.js-layer {
+  bottom: 24px;
+  left: 70px;
+}
+
+/*
+  通用 section 容器。
+  max-width 限制内容最大宽度，margin: 0 auto 让内容居中。
+*/
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 76px 24px;
+}
+
+/* 模块标题区域，限制宽度让说明文字更易读。 */
+.section-heading {
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+/* 三张概念卡片的网格布局。 */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* 概念卡片和互动卡片共享的外观。 */
+.feature-card,
+.demo-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* 单张概念卡片的内边距。 */
+.feature-card {
+  padding: 24px;
+}
+
+/* 概念卡片标题使用强调色。 */
+.feature-card h3 {
+  color: var(--brand-strong);
+}
+
+/*
+  互动区域左右两列布局。
+  左边放说明，右边放可操作面板。
+*/
+.demo-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  align-items: start;
+  gap: 36px;
+}
+
+/* 互动面板内部留白。 */
+.demo-card {
+  padding: 24px;
+}
+
+/* 面板顶部工具栏：标题在左，主题按钮在右。 */
+.demo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+/* 去掉工具栏标题默认底部间距，避免垂直方向不对齐。 */
+.demo-toolbar h3 {
+  margin-bottom: 0;
+}
+
+/* 圆形主题切换按钮。 */
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 表单标签样式。 */
+.todo-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/*
+  输入框和添加按钮横向排列。
+  输入框占满剩余空间，按钮按内容宽度显示。
+*/
+.input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+/* 输入框样式。 */
+.todo-form input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--bg);
+  font: inherit;
+}
+
+/* 添加按钮样式。 */
+.todo-form button {
+  padding: 0 18px;
+  color: #ffffff;
+  background: var(--brand);
+}
+
+/* 清单列表，使用 grid 的 gap 控制每一项之间的距离。 */
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+  每一条清单项。
+  左边是文字，右边是删除按钮。
+*/
+.todo-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+/* 允许长文字换行，避免把布局撑破。 */
+.todo-list span {
+  overflow-wrap: anywhere;
+}
+
+/* 删除按钮样式。 */
+.todo-list button {
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--brand-strong);
+  background: rgba(23, 107, 135, 0.12);
+}
+
+/* 学习步骤列表。 */
+.steps {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  padding-left: 22px;
+}
+
+/* 页面底部。 */
+.footer {
+  padding: 30px 24px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+/*
+  响应式样式：当屏幕宽度小于 820px 时生效。
+  主要用于平板和手机。
+*/
+@media (max-width: 820px) {
+  /* 移动端不强制首屏占满 90vh，内容自然撑开。 */
+  .site-header {
+    min-height: auto;
+  }
+
+  /* 导航从左右排列变成上下排列。 */
+  .nav {
+    align-items: flex-start;
+    gap: 18px;
+    flex-direction: column;
+  }
+
+  /* 链接太多时允许自动换行。 */
+  .nav-links {
+    flex-wrap: wrap;
+  }
+
+  /* 多列布局在窄屏下变成单列，避免内容拥挤。 */
+  .hero,
+  .demo-section,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 缩小首屏上下留白。 */
+  .hero {
+    min-height: auto;
+    padding: 54px 0 28px;
+  }
+
+  /* 调整右侧示意区域高度。 */
+  .hero-panel {
+    min-height: 360px;
+  }
+
+  /* 卡片宽度适应小屏幕，最多不超过 260px。 */
+  .layer {
+    width: min(260px, 72vw);
+  }
+}
+
+/*
+  更窄的手机屏幕样式。
+*/
+@media (max-width: 520px) {
+  /* 手机上左右边距稍微缩小。 */
+  .site-header,
+  .section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* 输入框和按钮改成上下排列，避免按钮挤压输入框。 */
+  .input-row,
+  .todo-list li {
+    grid-template-columns: 1fr;
+  }
+
+  /* 手机上按钮占满宽度，更容易点击。 */
+  .todo-form button,
+  .todo-list button {
+    width: 100%;
+  }
+
+  /* 微调三张示意卡片在手机上的位置。 */
+  .html-layer {
+    left: 0;
+  }
+
+  .css-layer {
+    right: 0;
+  }
+
+  .js-layer {
+    left: 24px;
+  }
+}
