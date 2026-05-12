@@ -1,202 +1,347 @@
 <!DOCTYPE html>
-<!--
-  lang="zh-CN" 表示这个网页主要使用简体中文。
-  浏览器、搜索引擎、翻译工具会参考这个信息。
--->
+<!-- 这是一个纯 HTML + CSS + JavaScript 的个人简历网站。 -->
 <html lang="zh-CN">
 <head>
-  <!-- 设置字符编码为 UTF-8，保证中文不会乱码。 -->
+  <!-- UTF-8 可以保证中文、英文和符号都能正常显示。 -->
   <meta charset="UTF-8">
 
-  <!--
-    viewport 让网页在手机、平板、电脑上都能按设备宽度显示。
-    如果没有这一行，移动端可能会按桌面网页缩小显示。
-  -->
+  <!-- 让网页在手机和电脑上都按设备宽度进行响应式布局。 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- 浏览器标签页上显示的标题。 -->
-  <title>你好，我的第一个互动网页</title>
+  <!-- 浏览器标签页标题。 -->
+  <title>王钊彬 | 嵌入式开发工程师</title>
 
-  <!-- 引入外部 CSS 文件，让 HTML 专注写结构，CSS 专注写样式。 -->
+  <!-- 页面描述，有利于搜索引擎和分享预览。 -->
+  <meta name="description" content="王钊彬的个人简历网站，目标岗位为嵌入式开发工程师 / 通信工程师。">
+
+  <!-- 引入外部样式文件。 -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!--
-    header 通常放网页顶部内容，比如导航栏、首屏介绍。
-    class="site-header" 用来让 CSS 找到这个区域并设置样式。
-  -->
-  <header class="site-header">
-    <!-- nav 表示导航区域，里面放网站名称和页面内跳转链接。 -->
-    <nav class="nav">
-      <!-- href="#" 表示点击后回到当前页面顶部。 -->
-      <a class="logo" href="#">Hello Web</a>
+  <!-- 顶部导航栏：用于快速跳转到简历不同模块。 -->
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="回到首页">
+      <span class="brand-mark">ZB</span>
+      <span>王钊彬</span>
+    </a>
 
-      <!-- 这些链接会跳转到页面中对应 id 的 section。 -->
-      <div class="nav-links">
-        <a href="#learn">认识网页</a>
-        <a href="#demo">互动体验</a>
-        <a href="#steps">学习路线</a>
-      </div>
+    <nav class="nav-links" aria-label="简历导航">
+      <a href="#profile">概览</a>
+      <a href="#projects">项目</a>
+      <a href="#experience">经历</a>
+      <a href="#honors">荣誉</a>
+      <a href="#contact">联系</a>
     </nav>
 
-    <!--
-      hero 是网页首屏重点区域，一般用来介绍页面主题。
-      这里分成左侧文字和右侧三层结构示意。
-    -->
-    <section class="hero">
-      <div class="hero-copy">
-        <!-- eyebrow 是小标题样式，用来提示主题分类。 -->
-        <p class="eyebrow">HTML + CSS + JavaScript</p>
+    <div class="topbar-actions">
+      <!-- 打印按钮由 script.js 绑定点击事件。 -->
+      <button class="ghost-button" id="printButton" type="button">打印</button>
 
-        <!-- h1 是页面最重要的标题，一个页面通常只放一个核心 h1。 -->
-        <h1>从一个简单页面开始，体验网页是怎么搭起来的。</h1>
-
-        <!-- 段落文本用于补充说明。 -->
-        <p class="intro">
-          这个小项目把网页拆成三个文件：HTML 写内容结构，CSS 负责视觉样式，JavaScript 处理点击、输入和动态变化。
-        </p>
-
-        <!--
-          这是一个看起来像按钮的链接。
-          点击后会跳到 id="demo" 的互动体验区域。
-        -->
-        <a class="primary-button" href="#demo">开始体验</a>
-      </div>
-
-      <!--
-        右侧的三张“层级卡片”只是视觉展示，不是功能控件。
-        aria-label 用来告诉辅助阅读工具这块内容表达什么。
-      -->
-      <div class="hero-panel" aria-label="网页三层结构示意">
-        <div class="layer html-layer">
-          <span>HTML</span>
-          <strong>结构</strong>
-        </div>
-        <div class="layer css-layer">
-          <span>CSS</span>
-          <strong>样式</strong>
-        </div>
-        <div class="layer js-layer">
-          <span>JS</span>
-          <strong>交互</strong>
-        </div>
-      </div>
-    </section>
+      <!-- 主题按钮由 script.js 切换 body 的 dark 类名。 -->
+      <button class="theme-button" id="themeToggle" type="button" aria-label="切换深浅色主题">暗</button>
+    </div>
   </header>
 
-  <!-- main 放页面主体内容，一个页面通常只有一个 main。 -->
-  <main>
-    <!--
-      id="learn" 对应顶部导航里的 href="#learn"。
-      点击“认识网页”时，浏览器会滚动到这里。
-    -->
-    <section id="learn" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">基础概念</p>
-        <h2>网页通常由三部分组成</h2>
-      </div>
-
-      <!-- 三列卡片，用来讲 HTML、CSS、JavaScript 的分工。 -->
-      <div class="feature-grid">
-        <article class="feature-card">
-          <h3>HTML</h3>
-          <p>像网页的骨架，用标签描述标题、段落、图片、按钮、输入框等内容。</p>
-        </article>
-        <article class="feature-card">
-          <h3>CSS</h3>
-          <p>像网页的衣服，控制颜色、字号、间距、布局、阴影和响应式效果。</p>
-        </article>
-        <article class="feature-card">
-          <h3>JavaScript</h3>
-          <p>像网页的动作系统，能响应用户操作，修改页面内容，并保存简单状态。</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 互动演示区域：这里会和 script.js 产生联系。 -->
-    <section id="demo" class="section demo-section">
-      <div class="demo-copy">
-        <p class="eyebrow">互动体验</p>
-        <h2>试着操作这个小面板</h2>
-        <p>
-          输入一件你想学习的事，点击添加。下面的列表会立即变化，这就是 JavaScript 正在修改页面。
+  <main id="home">
+    <!-- 首屏区域：集中展示姓名、岗位、简介和视觉名片。 -->
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Resume Portfolio</p>
+        <h1>王钊彬</h1>
+        <p class="pinyin">WANG ZHAOBIN</p>
+        <p class="role">嵌入式开发工程师 / 通信工程师</p>
+        <p class="summary">
+          扎实的专业基础，丰富的项目经验，持续的学习能力。关注嵌入式系统、通信协议和物联网应用，追求可靠、清晰、可维护的工程实现。
         </p>
-      </div>
 
-      <!-- 表单和列表所在的面板。 -->
-      <div class="demo-card">
-        <div class="demo-toolbar">
-          <h3>学习清单</h3>
-
-          <!--
-            id="themeToggle" 会被 script.js 找到。
-            点击这个按钮时，JavaScript 会切换 body 上的 dark 类名。
-          -->
-          <button id="themeToggle" class="icon-button" type="button" aria-label="切换主题">◐</button>
+        <div class="hero-actions">
+          <a class="primary-button" href="#projects">查看项目</a>
+          <a class="secondary-button" href="mailto:wangzhaobin@163.com">发送邮件</a>
         </div>
 
-        <!--
-          表单区域。
-          id="todoForm" 会被 JavaScript 监听 submit 事件。
-        -->
-        <form id="todoForm" class="todo-form">
-          <!-- label 的 for="todoInput" 对应 input 的 id，点击文字也能聚焦输入框。 -->
-          <label for="todoInput">新目标</label>
-
-          <div class="input-row">
-            <!--
-              用户输入的新学习目标。
-              autocomplete="off" 表示不使用浏览器自动填充建议。
-            -->
-            <input id="todoInput" type="text" placeholder="例如：学会写一个导航栏" autocomplete="off">
-
-            <!-- type="submit" 表示点击后提交表单。 -->
-            <button type="submit">添加</button>
+        <dl class="quick-facts" aria-label="简历亮点">
+          <div>
+            <dt>GPA</dt>
+            <dd>3.7 / 4.0</dd>
           </div>
-        </form>
-
-        <!--
-          清单列表。
-          id="todoList" 会被 JavaScript 用来追加新的 li。
-        -->
-        <ul id="todoList" class="todo-list">
-          <li>
-            <span>打开 index.html 看页面结构</span>
-            <button type="button" aria-label="删除这一项">删除</button>
-          </li>
-          <li>
-            <span>修改 styles.css 试试颜色</span>
-            <button type="button" aria-label="删除这一项">删除</button>
-          </li>
-        </ul>
+          <div>
+            <dt>排名</dt>
+            <dd>前 15%</dd>
+          </div>
+          <div>
+            <dt>项目</dt>
+            <dd>3 个核心项目</dd>
+          </div>
+        </dl>
       </div>
+
+      <!-- 视觉名片：使用本地 image.png 作为同学头像。 -->
+      <aside class="profile-visual" aria-label="个人视觉名片">
+        <div class="portrait-card">
+          <div class="scan-line"></div>
+          <div class="avatar-frame">
+            <img src="image.png" alt="王钊彬的头像">
+          </div>
+          <div class="signal-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p>Embedded · IoT · Communication</p>
+        </div>
+      </aside>
     </section>
 
-    <!-- 学习路线区域，给你几个可以动手修改的方向。 -->
-    <section id="steps" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">下一步</p>
-        <h2>你可以这样继续练习</h2>
-      </div>
+    <!-- 简历主体：左侧为个人信息和技能，右侧为教育、项目、经历等。 -->
+    <section id="profile" class="resume-layout section-shell">
+      <aside class="side-panel">
+        <section class="panel-block" id="contact">
+          <h2>基本信息</h2>
+          <ul class="info-list">
+            <li><span>年龄</span><strong>22</strong></li>
+            <li><span>学历</span><strong>本科（211）</strong></li>
+            <li><span>专业</span><strong>通信工程</strong></li>
+            <li><span>电话</span><strong>138-XXXX-XXXX</strong></li>
+            <li><span>邮箱</span><strong>wangzhaobin@163.com</strong></li>
+            <li><span>地址</span><strong>广东省广州市</strong></li>
+          </ul>
+        </section>
 
-      <!-- 有顺序的内容用 ol，每一项用 li。 -->
-      <ol class="steps">
-        <li>先改 <code>index.html</code> 里的文字，观察页面内容如何变化。</li>
-        <li>再改 <code>styles.css</code> 里的颜色、圆角、间距，练习页面排版。</li>
-        <li>最后改 <code>script.js</code>，比如添加“清空列表”或“完成状态”。</li>
-      </ol>
+        <section class="panel-block">
+          <h2>技能清单</h2>
+
+          <!-- data-level 会被 script.js 读取，用来驱动技能条动画。 -->
+          <div class="skill" data-level="88">
+            <div><span>C/C++ 编程</span><strong>88%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="92">
+            <div><span>STM32 开发</span><strong>92%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="84">
+            <div><span>嵌入式系统设计</span><strong>84%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="82">
+            <div><span>树莓派开发 Linux</span><strong>82%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="86">
+            <div><span>通信协议 UART/SPI/I2C</span><strong>86%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="80">
+            <div><span>硬件电路设计</span><strong>80%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="78">
+            <div><span>调试与问题定位</span><strong>78%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+          <div class="skill" data-level="76">
+            <div><span>Python 编程</span><strong>76%</strong></div>
+            <span class="skill-track"><span class="skill-fill"></span></span>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <h2>个人优势</h2>
+          <ul class="strength-list">
+            <li>扎实的专业基础，丰富的实战经验</li>
+            <li>较强的学习能力，能快速掌握新技术</li>
+            <li>良好的问题分析与解决能力</li>
+            <li>责任心强，具备团队协作精神</li>
+            <li>对技术充满热情，追求卓越</li>
+          </ul>
+        </section>
+      </aside>
+
+      <div class="main-panel">
+        <section class="content-section">
+          <div class="section-title">
+            <span class="title-icon">ED</span>
+            <div>
+              <p class="eyebrow">Education</p>
+              <h2>教育背景</h2>
+            </div>
+          </div>
+
+          <article class="education-card">
+            <div>
+              <h3>XX大学（211）</h3>
+              <p>通信工程专业 · 本科</p>
+            </div>
+            <div class="date-block">
+              <span>2021.09 - 2025.06</span>
+              <strong>GPA：3.7 / 4.0 · 专业排名：前 15%</strong>
+            </div>
+          </article>
+
+          <p class="course-list">
+            主修课程：数字信号处理、通信原理、单片机原理与应用、嵌入式系统设计、模拟/数字电路、信号与系统、通信网络、操作系统。
+          </p>
+        </section>
+
+        <section class="content-section" id="projects">
+          <div class="section-title with-actions">
+            <div class="title-left">
+              <span class="title-icon">PR</span>
+              <div>
+                <p class="eyebrow">Projects</p>
+                <h2>项目经验</h2>
+              </div>
+            </div>
+
+            <!-- 项目筛选按钮由 script.js 控制。 -->
+            <div class="filter-group" aria-label="项目筛选">
+              <button class="filter-button active" type="button" data-filter="all">全部</button>
+              <button class="filter-button" type="button" data-filter="embedded">嵌入式</button>
+              <button class="filter-button" type="button" data-filter="web">Web</button>
+              <button class="filter-button" type="button" data-filter="communication">通信</button>
+            </div>
+          </div>
+
+          <div class="project-list">
+            <article class="project-card" data-category="embedded">
+              <div class="project-head">
+                <span class="project-index">01</span>
+                <div>
+                  <h3>基于 STM32 的智能环境监测系统</h3>
+                  <p>2024.03 - 2024.06</p>
+                </div>
+              </div>
+              <p>
+                设计并实现基于 STM32 的环境监测系统，实时采集温湿度、空气质量等数据并上传至上位机。
+              </p>
+              <p class="tech-stack">STM32F103 · I2C · SPI · UART · LCD · DHT11 · MQ-2</p>
+              <ul>
+                <li>独立完成底层驱动开发，包括 GPIO、I2C、UART、定时器、ADC。</li>
+                <li>实现多传感器数据采集与融合处理，提升数据准确性。</li>
+                <li>设计上位机通信协议，完成数据可视化显示。</li>
+              </ul>
+            </article>
+
+            <article class="project-card" data-category="web">
+              <div class="project-head">
+                <span class="project-index">02</span>
+                <div>
+                  <h3>基于树莓派的智能家居控制系统</h3>
+                  <p>2024.07 - 2024.10</p>
+                </div>
+              </div>
+              <p>
+                基于 Raspberry Pi 搭建智能家居平台，实现手机远程控制家电设备。
+              </p>
+              <p class="tech-stack">Raspberry Pi 4B · Python · Flask · GPIO · TCP/IP · MySQL</p>
+              <ul>
+                <li>搭建系统整体架构，完成环境配置与服务部署。</li>
+                <li>开发 Web 控制界面，实现设备远程控制与状态监控。</li>
+                <li>实现多设备联动逻辑，优化系统稳定性。</li>
+              </ul>
+            </article>
+
+            <article class="project-card" data-category="communication">
+              <div class="project-head">
+                <span class="project-index">03</span>
+                <div>
+                  <h3>无线通信小型实验系统</h3>
+                  <p>2023.11 - 2024.01</p>
+                </div>
+              </div>
+              <p>
+                设计并实现无线通信链路，完成信号调制、传输与解调。
+              </p>
+              <p class="tech-stack">MATLAB · DSP · ASK/FSK 调制 · 信号处理</p>
+              <ul>
+                <li>完成调制解调算法设计与仿真。</li>
+                <li>分析系统误码率并优化参数，提升通信可靠性。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section" id="experience">
+          <div class="section-title">
+            <span class="title-icon">EX</span>
+            <div>
+              <p class="eyebrow">Experience</p>
+              <h2>实习经历</h2>
+            </div>
+          </div>
+
+          <article class="timeline-card">
+            <div class="timeline-dot"></div>
+            <div>
+              <div class="timeline-head">
+                <h3>XX科技有限公司</h3>
+                <span>2024.01 - 2024.03</span>
+              </div>
+              <p class="job-title">嵌入式开发实习生</p>
+              <ul>
+                <li>参与公司智能硬件产品的开发与调试。</li>
+                <li>负责 STM32 项目模块的开发与优化。</li>
+                <li>协助完成产品硬件测试与问题定位。</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-section" id="honors">
+          <div class="section-title">
+            <span class="title-icon">AW</span>
+            <div>
+              <p class="eyebrow">Awards</p>
+              <h2>竞赛与荣誉</h2>
+            </div>
+          </div>
+
+          <div class="honor-grid">
+            <article>
+              <strong>国家级一等奖</strong>
+              <span>2023 年 全国大学生电子设计竞赛</span>
+            </article>
+            <article>
+              <strong>省级二等奖</strong>
+              <span>2022 年 蓝桥杯嵌入式设计大赛</span>
+            </article>
+            <article>
+              <strong>一等奖学金</strong>
+              <span>2023 年 校级荣誉</span>
+            </article>
+            <article>
+              <strong>CET-4</strong>
+              <span>具备良好的英语读写能力</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-title">
+            <span class="title-icon">ME</span>
+            <div>
+              <p class="eyebrow">Self Review</p>
+              <h2>自我评价</h2>
+            </div>
+          </div>
+
+          <p class="self-review">
+            热爱嵌入式与通信技术，具备扎实的专业知识和丰富的项目经验。动手能力强，善于解决问题，能够快速适应新环境并高效完成任务。希望在未来的工作中不断提升自己，为公司创造更大价值。
+          </p>
+        </section>
+      </div>
     </section>
   </main>
 
-  <!-- footer 是网页底部区域。 -->
+  <!-- 底部联系区域。 -->
   <footer class="footer">
-    <p>Built with HTML, CSS and JavaScript.</p>
+    <a href="https://github.com/wangzhaobin" target="_blank" rel="noreferrer">GitHub：github.com/wangzhaobin</a>
+    <a href="https://blog.csdn.net/wangzhaobin" target="_blank" rel="noreferrer">CSDN：blog.csdn.net/wangzhaobin</a>
+    <a href="https://wangzhaobin.tech" target="_blank" rel="noreferrer">个人主页：wangzhaobin.tech</a>
   </footer>
 
-  <!--
-    引入外部 JavaScript 文件。
-    放在 body 结束前，可以确保 HTML 元素先加载出来，再让 JS 去查找它们。
-  -->
+  <!-- 引入外部 JavaScript，放在 body 末尾可以确保 DOM 已经加载。 -->
   <script src="script.js"></script>
 </body>
 </html>

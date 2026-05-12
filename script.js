@@ -1,89 +1,66 @@
-// document.querySelector 会根据 CSS 选择器找到页面中的第一个匹配元素。
-// 这里把需要操作的 DOM 元素先保存到变量里，后面就不用重复查找。
-const todoForm = document.querySelector("#todoForm");
-const todoInput = document.querySelector("#todoInput");
-const todoList = document.querySelector("#todoList");
+// 获取页面中需要用 JavaScript 控制的元素。
 const themeToggle = document.querySelector("#themeToggle");
+const printButton = document.querySelector("#printButton");
+const skillItems = document.querySelectorAll(".skill");
+const filterButtons = document.querySelectorAll(".filter-button");
+const projectCards = document.querySelectorAll(".project-card");
 
-/**
- * 根据用户输入的文字创建一条新的清单项。
- *
- * @param {string} text - 用户输入的学习目标。
- * @returns {HTMLLIElement} 创建好的 li 元素。
- */
-function createTodoItem(text) {
-  // 创建 li 元素，它会作为 ul 里的一个列表项。
-  const item = document.createElement("li");
+// 点击主题按钮时，在 body 上切换 dark 类名，从而触发 CSS 中的深色主题变量。
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
 
-  // 创建 span 元素，用来放清单项的文字。
-  const label = document.createElement("span");
+  // 根据当前主题更新按钮内容，让用户知道下一次点击会切到另一种状态。
+  themeToggle.textContent = document.body.classList.contains("dark") ? "亮" : "暗";
+});
 
-  // 创建 button 元素，用来删除这一条清单项。
-  const removeButton = document.createElement("button");
+// 调用浏览器原生打印功能，配合 CSS 的 @media print 可以生成清爽的纸质简历。
+printButton.addEventListener("click", () => {
+  window.print();
+});
 
-  // textContent 会把文本安全地放进元素中，不会当成 HTML 执行。
-  label.textContent = text;
+// 技能条动画：读取每个 .skill 上的 data-level，然后设置内部填充条宽度。
+function animateSkills() {
+  skillItems.forEach((skill) => {
+    const level = skill.dataset.level;
+    const fill = skill.querySelector(".skill-fill");
 
-  // 明确按钮类型，避免它在表单环境里意外触发表单提交。
-  removeButton.type = "button";
-  removeButton.textContent = "删除";
-
-  // aria-label 可以帮助屏幕阅读器理解按钮用途。
-  removeButton.setAttribute("aria-label", "删除这一项");
-
-  // 给删除按钮绑定点击事件。
-  // 点击后调用 item.remove()，把当前 li 从页面中移除。
-  removeButton.addEventListener("click", () => {
-    item.remove();
+    fill.style.width = `${level}%`;
   });
-
-  // 把文字和按钮放进 li。
-  item.append(label, removeButton);
-
-  // 把完整的 li 返回给调用方。
-  return item;
 }
 
-// 监听表单提交事件。
-// 用户点击“添加”按钮，或者在输入框里按 Enter，都会触发 submit。
-todoForm.addEventListener("submit", (event) => {
-  // 阻止浏览器默认提交表单。
-  // 如果不阻止，页面可能会刷新，刚添加的数据就看不到了。
-  event.preventDefault();
+// 使用 IntersectionObserver，让技能条滚动到可见区域时再启动动画。
+const skillObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) {
+      return;
+    }
 
-  // trim() 会去掉输入内容前后的空格。
-  const value = todoInput.value.trim();
-
-  // 如果用户什么都没输入，就让输入框重新获得焦点，并结束函数。
-  if (value === "") {
-    todoInput.focus();
-    return;
-  }
-
-  // 用输入内容创建新的 li，然后追加到 ul 列表末尾。
-  todoList.append(createTodoItem(value));
-
-  // 添加完成后清空输入框，方便继续输入下一条。
-  todoInput.value = "";
-
-  // 让输入框保持聚焦，用户可以直接继续打字。
-  todoInput.focus();
-});
-
-// 页面一开始就有两条默认清单。
-// 这里给这些已有的删除按钮也绑定点击事件。
-todoList.querySelectorAll("button").forEach((button) => {
-  button.addEventListener("click", () => {
-    // closest("li") 会向上寻找最近的 li 父元素，然后删除它。
-    button.closest("li").remove();
+    animateSkills();
+    observer.disconnect();
   });
+}, {
+  threshold: 0.28
 });
 
-// 监听主题切换按钮的点击事件。
-themeToggle.addEventListener("click", () => {
-  // classList.toggle("dark") 的意思是：
-  // 如果 body 已经有 dark 类名，就移除它；
-  // 如果 body 没有 dark 类名，就添加它。
-  // CSS 里的 body.dark 会根据这个类名切换深色主题变量。
-  document.body.classList.toggle("dark");
+// 只要页面里存在技能模块，就开始观察第一个技能元素。
+if (skillItems.length > 0) {
+  skillObserver.observe(skillItems[0]);
+}
+
+// 项目筛选：点击按钮后，只显示对应分类的项目。
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    // 更新按钮的 active 状态。
+    filterButtons.forEach((item) => {
+      item.classList.toggle("active", item === button);
+    });
+
+    // 根据 data-category 控制项目卡片显示或隐藏。
+    projectCards.forEach((card) => {
+      const shouldShow = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !shouldShow);
+    });
+  });
 });

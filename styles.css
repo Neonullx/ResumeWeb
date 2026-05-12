@@ -1,150 +1,186 @@
 /*
-  :root 表示整个页面的根元素。
-  这里集中定义 CSS 变量，后面可以用 var(--变量名) 重复使用。
-  这样改主题色时，只需要改这里，不用到处找颜色值。
+  简历网站的视觉变量。
+  使用变量可以让浅色主题和深色主题只改一处颜色。
 */
 :root {
   color-scheme: light;
-  --bg: #f7f4ef;
+  --bg: #eef4f8;
   --surface: #ffffff;
-  --text: #1f2933;
-  --muted: #667085;
-  --line: #e4ded5;
-  --brand: #176b87;
-  --brand-strong: #0f4c5c;
-  --accent: #e09f3e;
-  --shadow: 0 18px 50px rgba(31, 41, 51, 0.12);
+  --surface-soft: #f6f9fb;
+  --text: #172033;
+  --muted: #617086;
+  --line: #d8e2ea;
+  --brand: #004b7a;
+  --brand-strong: #002e55;
+  --accent: #12b5cb;
+  --accent-warm: #f2b84b;
+  --shadow: 0 22px 70px rgba(0, 46, 85, 0.13);
+  --radius: 8px;
 }
 
-/*
-  box-sizing: border-box 会让元素的 width 包含 padding 和 border。
-  这能让布局计算更直观，是现代网页常用的基础设置。
-*/
+/* 深色主题变量，由 JavaScript 给 body 添加 dark 类名后启用。 */
+body.dark {
+  color-scheme: dark;
+  --bg: #07131f;
+  --surface: #101f2d;
+  --surface-soft: #132a3d;
+  --text: #edf7ff;
+  --muted: #abc2d5;
+  --line: #25465c;
+  --brand: #37c5dd;
+  --brand-strong: #8de8f2;
+  --accent: #4dd8ee;
+  --accent-warm: #ffd166;
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
+}
+
+/* 让所有元素的宽高计算包含 padding 和 border，布局更稳定。 */
 * {
   box-sizing: border-box;
 }
 
-/* 开启平滑滚动，点击顶部锚点链接时不会生硬跳转。 */
+/* 平滑滚动用于顶部导航跳转。 */
 html {
   scroll-behavior: smooth;
 }
 
-/*
-  body 是页面可见内容的根容器。
-  margin: 0 用来清除浏览器默认外边距。
-*/
 body {
   margin: 0;
-  font-family: Arial, "Microsoft YaHei", sans-serif;
   color: var(--text);
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(18, 181, 203, 0.16), transparent 30%),
+    linear-gradient(180deg, rgba(0, 75, 122, 0.08), transparent 460px),
+    var(--bg);
+  font-family: Arial, "Microsoft YaHei", sans-serif;
 }
 
-/*
-  当 JavaScript 给 body 加上 dark 类名时，这些变量会覆盖 :root 中的浅色变量。
-  页面上所有使用 var(...) 的地方都会跟着换成深色主题。
-*/
-body.dark {
-  color-scheme: dark;
-  --bg: #101820;
-  --surface: #17212b;
-  --text: #f7fafc;
-  --muted: #b7c1cc;
-  --line: #2a3744;
-  --brand: #4db6c6;
-  --brand-strong: #87dce7;
-  --accent: #f2b84b;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+body.menu-open {
+  overflow: hidden;
 }
 
-/* 清除链接默认下划线，并让链接继承当前文字颜色。 */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* code 标签用于显示文件名或代码片段。 */
-code {
-  padding: 2px 6px;
-  border-radius: 6px;
-  color: var(--brand-strong);
-  background: rgba(23, 107, 135, 0.12);
-  font-family: Consolas, "Courier New", monospace;
+button {
+  font: inherit;
 }
 
-/*
-  顶部首屏区域。
-  多个 linear-gradient 叠加，可以制造轻微的色彩层次。
-*/
-.site-header {
-  min-height: 90vh;
-  padding: 24px;
-  background:
-    linear-gradient(120deg, rgba(23, 107, 135, 0.16), transparent 42%),
-    linear-gradient(300deg, rgba(224, 159, 62, 0.18), transparent 38%),
-    var(--bg);
-}
-
-/* 导航栏使用 flex 布局，让 logo 和链接分布在左右两侧。 */
-.nav {
+/* 固定顶部导航，让查看简历时随时能跳转。 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 14px 0;
+  gap: 20px;
+  min-height: 72px;
+  padding: 14px clamp(18px, 4vw, 52px);
+  border-bottom: 1px solid rgba(216, 226, 234, 0.72);
+  background: rgba(238, 244, 248, 0.84);
+  backdrop-filter: blur(16px);
 }
 
-/* 网站名称。 */
-.logo {
-  font-size: 1.15rem;
-  font-weight: 800;
+body.dark .topbar {
+  background: rgba(7, 19, 31, 0.78);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
   color: var(--brand-strong);
 }
 
-/* 导航链接容器。gap 控制每个链接之间的距离。 */
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--brand-strong), var(--accent));
+  font-size: 0.82rem;
+}
+
 .nav-links {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 24px;
   color: var(--muted);
   font-size: 0.95rem;
 }
 
-/* :hover 表示鼠标悬停时的样式。 */
-.nav-links a:hover {
-  color: var(--brand-strong);
+.nav-links a {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
 }
 
-/*
-  首屏主布局使用 grid。
-  左边是自适应文字区域，右边固定 420px 的示意图区域。
-*/
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
+.nav-links a:hover {
+  color: var(--brand-strong);
+  border-color: var(--accent);
+}
+
+.topbar-actions {
+  display: inline-flex;
   align-items: center;
-  gap: 54px;
-  max-width: 1120px;
-  min-height: calc(90vh - 80px);
+  gap: 10px;
+}
+
+.ghost-button,
+.theme-button,
+.filter-button,
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.ghost-button,
+.theme-button,
+.filter-button,
+.secondary-button {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.theme-button {
+  width: 40px;
+  padding: 0;
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 36px));
   margin: 0 auto;
 }
 
-/* 限制文字宽度，避免长行文字读起来费劲。 */
-.hero-copy {
-  max-width: 680px;
+/* 首屏使用两列布局：左侧文字，右侧视觉卡片。 */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 76px);
+  min-height: calc(100vh - 72px);
+  padding: 72px 0 52px;
 }
 
-/* 小标题样式，常用于模块的分类提示。 */
 .eyebrow {
-  margin: 0 0 12px;
-  color: var(--brand-strong);
+  margin: 0 0 10px;
+  color: var(--brand);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0;
   text-transform: uppercase;
 }
 
-/* 清除标题和段落的顶部默认外边距，便于统一控制间距。 */
 h1,
 h2,
 h3,
@@ -152,375 +188,648 @@ p {
   margin-top: 0;
 }
 
-/*
-  clamp(最小值, 理想值, 最大值) 可以让标题在不同屏幕尺寸下自动缩放。
-  这里的字体不会无限变大或变小。
-*/
 h1 {
-  margin-bottom: 18px;
-  font-size: clamp(2.4rem, 6vw, 5.2rem);
-  line-height: 1.02;
+  margin-bottom: 6px;
+  color: var(--brand-strong);
+  font-size: clamp(4rem, 12vw, 8.4rem);
+  line-height: 0.96;
   letter-spacing: 0;
 }
 
-/* 二级标题。 */
-h2 {
-  margin-bottom: 14px;
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
-  line-height: 1.12;
-}
-
-/* 三级标题。 */
-h3 {
-  margin-bottom: 10px;
-  font-size: 1.18rem;
-}
-
-/* 多个元素共享同一套正文说明样式。 */
-.intro,
-.demo-copy p,
-.feature-card p,
-.steps,
-.footer {
+.pinyin {
+  margin-bottom: 24px;
   color: var(--muted);
-  line-height: 1.75;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
 }
 
-/*
-  把主要按钮、表单按钮、列表按钮的基础样式合并起来。
-  这样可以减少重复代码。
-*/
-.primary-button,
-.todo-form button,
-.todo-list button {
+.role {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border: 0;
-  border-radius: 8px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* 首屏里的主要行动按钮。 */
-.primary-button {
-  margin-top: 12px;
-  padding: 0 22px;
-  color: #ffffff;
-  background: var(--brand);
-}
-
-/*
-  右侧三层结构示意的容器。
-  position: relative 让内部绝对定位的 .layer 以它为参考。
-*/
-.hero-panel {
-  position: relative;
-  min-height: 430px;
-}
-
-/*
-  每一张层级卡片的基础样式。
-  position: absolute 让三张卡片可以错落摆放。
-*/
-.layer {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 260px;
-  min-height: 155px;
-  padding: 24px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
+  color: var(--brand-strong);
   background: var(--surface);
+  font-weight: 900;
+}
+
+.summary {
+  max-width: 680px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 46px;
+  padding: 0 20px;
+  font-weight: 900;
+}
+
+.primary-button {
+  border: 1px solid var(--brand);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--brand-strong), var(--brand));
+}
+
+.quick-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 660px;
+  margin: 0;
+}
+
+.quick-facts div {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.68);
   box-shadow: var(--shadow);
 }
 
-/* 卡片里的英文标签。 */
-.layer span {
+body.dark .quick-facts div {
+  background: rgba(16, 31, 45, 0.72);
+}
+
+.quick-facts dt {
+  margin-bottom: 8px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+}
+
+.quick-facts dd {
+  margin: 0;
+  color: var(--brand-strong);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+/* 首屏人物视觉卡片。 */
+.profile-visual {
+  min-width: 0;
+}
+
+.portrait-card {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(160deg, rgba(18, 181, 203, 0.62), transparent 42%),
+    linear-gradient(25deg, rgba(0, 46, 85, 0.95), rgba(8, 28, 42, 0.86)),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.portrait-card::before,
+.portrait-card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.portrait-card::before {
+  width: 280px;
+  height: 280px;
+  right: -70px;
+  top: -60px;
+}
+
+.portrait-card::after {
+  width: 220px;
+  height: 220px;
+  left: -72px;
+  bottom: -62px;
+}
+
+.scan-line {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  opacity: 0.55;
+}
+
+.avatar-frame {
+  position: absolute;
+  inset: 42px 44px 112px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.avatar-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.signal-bars {
+  position: absolute;
+  right: 34px;
+  bottom: 96px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 72px;
+}
+
+.signal-bars span {
+  width: 12px;
+  border-radius: 999px 999px 0 0;
+  background: var(--accent-warm);
+}
+
+.signal-bars span:nth-child(1) {
+  height: 28px;
+}
+
+.signal-bars span:nth-child(2) {
+  height: 44px;
+}
+
+.signal-bars span:nth-child(3) {
+  height: 60px;
+}
+
+.signal-bars span:nth-child(4) {
+  height: 72px;
+}
+
+.portrait-card p {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 30px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.02rem;
   font-weight: 800;
 }
 
-/* 卡片里的中文大字。 */
-.layer strong {
-  font-size: 2rem;
-}
-
-/* HTML 卡片的位置。 */
-.html-layer {
-  top: 28px;
-  left: 18px;
-}
-
-/* CSS 卡片的位置。 */
-.css-layer {
-  top: 135px;
-  right: 16px;
-}
-
-/* JS 卡片的位置。 */
-.js-layer {
-  bottom: 24px;
-  left: 70px;
-}
-
-/*
-  通用 section 容器。
-  max-width 限制内容最大宽度，margin: 0 auto 让内容居中。
-*/
-.section {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 76px 24px;
-}
-
-/* 模块标题区域，限制宽度让说明文字更易读。 */
-.section-heading {
-  max-width: 620px;
-  margin-bottom: 28px;
-}
-
-/* 三张概念卡片的网格布局。 */
-.feature-grid {
+/* 主简历区域采用左窄右宽的布局。 */
+.resume-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  padding: 36px 0 70px;
+}
+
+.side-panel,
+.main-panel {
+  display: grid;
   gap: 18px;
 }
 
-/* 概念卡片和互动卡片共享的外观。 */
-.feature-card,
-.demo-card {
+.side-panel {
+  position: sticky;
+  top: 92px;
+}
+
+.panel-block,
+.content-section {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
 
-/* 单张概念卡片的内边距。 */
-.feature-card {
-  padding: 24px;
+.panel-block {
+  padding: 22px;
 }
 
-/* 概念卡片标题使用强调色。 */
-.feature-card h3 {
-  color: var(--brand-strong);
-}
-
-/*
-  互动区域左右两列布局。
-  左边放说明，右边放可操作面板。
-*/
-.demo-section {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
-  align-items: start;
-  gap: 36px;
-}
-
-/* 互动面板内部留白。 */
-.demo-card {
-  padding: 24px;
-}
-
-/* 面板顶部工具栏：标题在左，主题按钮在右。 */
-.demo-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-/* 去掉工具栏标题默认底部间距，避免垂直方向不对齐。 */
-.demo-toolbar h3 {
+.panel-block h2,
+.content-section h2 {
   margin-bottom: 0;
+  color: var(--brand-strong);
+  font-size: 1.35rem;
 }
 
-/* 圆形主题切换按钮。 */
-.icon-button {
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--text);
-  background: transparent;
-  cursor: pointer;
+.panel-block h2 {
+  margin-bottom: 18px;
 }
 
-/* 表单标签样式。 */
-.todo-form label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-/*
-  输入框和添加按钮横向排列。
-  输入框占满剩余空间，按钮按内容宽度显示。
-*/
-.input-row {
+.info-list,
+.strength-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px;
-}
-
-/* 输入框样式。 */
-.todo-form input {
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--text);
-  background: var(--bg);
-  font: inherit;
-}
-
-/* 添加按钮样式。 */
-.todo-form button {
-  padding: 0 18px;
-  color: #ffffff;
-  background: var(--brand);
-}
-
-/* 清单列表，使用 grid 的 gap 控制每一项之间的距离。 */
-.todo-list {
-  display: grid;
-  gap: 10px;
-  margin: 22px 0 0;
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/*
-  每一条清单项。
-  左边是文字，右边是删除按钮。
-*/
-.todo-list li {
+.info-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 10px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-/* 允许长文字换行，避免把布局撑破。 */
-.todo-list span {
+.info-list strong {
+  min-width: 0;
+  color: var(--text);
   overflow-wrap: anywhere;
 }
 
-/* 删除按钮样式。 */
-.todo-list button {
-  min-height: 36px;
-  padding: 0 12px;
-  color: var(--brand-strong);
-  background: rgba(23, 107, 135, 0.12);
-}
-
-/* 学习步骤列表。 */
-.steps {
+.skill {
   display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.skill:last-child {
+  margin-bottom: 0;
+}
+
+.skill > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.skill strong {
+  color: var(--brand-strong);
+}
+
+.skill-track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.skill-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  transition: width 900ms ease;
+}
+
+.strength-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.strength-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.content-section {
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.section-title,
+.title-left {
+  display: flex;
+  align-items: center;
   gap: 14px;
-  max-width: 760px;
-  padding-left: 22px;
 }
 
-/* 页面底部。 */
+.section-title {
+  margin-bottom: 22px;
+}
+
+.section-title.with-actions {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.title-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--brand-strong), var(--accent));
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.education-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.education-card h3,
+.project-card h3,
+.timeline-card h3 {
+  margin-bottom: 8px;
+  color: var(--brand-strong);
+  font-size: 1.1rem;
+}
+
+.education-card p,
+.date-block,
+.course-list,
+.project-card p,
+.timeline-card,
+.self-review {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.date-block {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
+
+.date-block strong {
+  color: var(--text);
+}
+
+.course-list {
+  margin-bottom: 0;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-button {
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.filter-button.active {
+  border-color: var(--brand);
+  color: #ffffff;
+  background: var(--brand);
+}
+
+.project-list {
+  display: grid;
+  gap: 16px;
+}
+
+.project-card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-head {
+  display: flex;
+  gap: 14px;
+}
+
+.project-index {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--brand-strong);
+  font-weight: 900;
+}
+
+.project-head p,
+.project-card p,
+.project-card ul,
+.timeline-card ul,
+.self-review {
+  margin-bottom: 0;
+}
+
+.tech-stack {
+  color: var(--brand-strong);
+  font-weight: 800;
+}
+
+.project-card ul,
+.timeline-card ul {
+  margin-top: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.timeline-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 8px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.timeline-head span,
+.job-title {
+  color: var(--brand-strong);
+  font-weight: 800;
+}
+
+.honor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.honor-grid article {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.honor-grid strong {
+  color: var(--brand-strong);
+}
+
+.honor-grid span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 .footer {
-  padding: 30px 24px;
-  text-align: center;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 34px;
+  padding: 26px 18px;
+  color: #ffffff;
+  background: var(--brand-strong);
 }
 
-/*
-  响应式样式：当屏幕宽度小于 820px 时生效。
-  主要用于平板和手机。
-*/
-@media (max-width: 820px) {
-  /* 移动端不强制首屏占满 90vh，内容自然撑开。 */
-  .site-header {
-    min-height: auto;
-  }
+.footer a {
+  overflow-wrap: anywhere;
+}
 
-  /* 导航从左右排列变成上下排列。 */
-  .nav {
+/* 中等屏幕下，顶部导航和主体布局开始收缩。 */
+@media (max-width: 960px) {
+  .topbar {
     align-items: flex-start;
-    gap: 18px;
-    flex-direction: column;
-  }
-
-  /* 链接太多时允许自动换行。 */
-  .nav-links {
     flex-wrap: wrap;
   }
 
-  /* 多列布局在窄屏下变成单列，避免内容拥挤。 */
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
   .hero,
-  .demo-section,
-  .feature-grid {
+  .resume-layout {
     grid-template-columns: 1fr;
   }
 
-  /* 缩小首屏上下留白。 */
   .hero {
     min-height: auto;
-    padding: 54px 0 28px;
   }
 
-  /* 调整右侧示意区域高度。 */
-  .hero-panel {
-    min-height: 360px;
-  }
-
-  /* 卡片宽度适应小屏幕，最多不超过 260px。 */
-  .layer {
-    width: min(260px, 72vw);
+  .side-panel {
+    position: static;
   }
 }
 
-/*
-  更窄的手机屏幕样式。
-*/
-@media (max-width: 520px) {
-  /* 手机上左右边距稍微缩小。 */
-  .site-header,
-  .section {
-    padding-left: 18px;
-    padding-right: 18px;
+/* 手机端优化：减少间距，卡片和按钮变得更适合触控。 */
+@media (max-width: 640px) {
+  .topbar {
+    min-height: auto;
   }
 
-  /* 输入框和按钮改成上下排列，避免按钮挤压输入框。 */
-  .input-row,
-  .todo-list li {
+  .topbar-actions {
+    margin-left: auto;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .quick-facts,
+  .education-card,
+  .honor-grid {
     grid-template-columns: 1fr;
   }
 
-  /* 手机上按钮占满宽度，更容易点击。 */
-  .todo-form button,
-  .todo-list button {
+  .date-block {
+    text-align: left;
+  }
+
+  .portrait-card {
+    min-height: 420px;
+  }
+
+  .avatar-frame {
+    inset: 34px 34px 108px;
+  }
+
+  .section-title.with-actions,
+  .timeline-head {
+    flex-direction: column;
+  }
+}
+
+/* 打印样式：打印简历时去掉背景、阴影和按钮，让内容更清爽。 */
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .topbar,
+  .hero-actions,
+  .filter-group,
+  .footer {
+    display: none;
+  }
+
+  .section-shell {
     width: 100%;
   }
 
-  /* 微调三张示意卡片在手机上的位置。 */
-  .html-layer {
-    left: 0;
+  .hero {
+    min-height: auto;
+    padding: 0 0 18px;
   }
 
-  .css-layer {
-    right: 0;
+  .resume-layout {
+    grid-template-columns: 280px 1fr;
+    padding: 0;
   }
 
-  .js-layer {
-    left: 24px;
+  .panel-block,
+  .content-section,
+  .quick-facts div,
+  .portrait-card {
+    box-shadow: none;
   }
 }
